@@ -1,6 +1,10 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config({ path: '.env' });
+}
 import { connectDB } from './config/database.js';
 import { errorHandler } from './middleware/error.js';
 import { setupTicketRoutes } from './routes/tickets.js';
