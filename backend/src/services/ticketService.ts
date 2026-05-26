@@ -1,6 +1,6 @@
-import { Ticket } from '../models/Ticket';
-import { CreateTicketInput, UpdateTicketInput } from '../validators/ticket';
-import { isValidTransition, calculateSLAStatus } from '../utils/sla';
+import { Ticket } from '../models/Ticket.js';
+import { CreateTicketInput, UpdateTicketInput } from '../validators/ticket.js';
+import { isValidTransition, calculateSLAStatus } from '../utils/sla.js';
 
 export async function createTicket(data: CreateTicketInput) {
   const ticket = new Ticket(data);
@@ -110,7 +110,7 @@ export async function getTicketStats() {
     },
   ]);
 
-  const totalTickets = stats.reduce((sum, stat) => sum + stat.count, 0);
+  const totalTickets = stats.reduce<number>((sum, stat) => sum + stat.count, 0);
   const breachedTickets = await Ticket.countDocuments({
     $expr: {
       $gt: [
@@ -150,7 +150,7 @@ export async function getTicketStats() {
   return {
     total: totalTickets,
     byStatus: Object.fromEntries(
-      stats.map((s) => [s._id, s.count])
+      stats.map((s: { _id: string; count: number }) => [s._id, s.count])
     ),
     breached: breachedTickets,
   };
