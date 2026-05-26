@@ -1,5 +1,5 @@
 import express, { Express } from 'express';
-import * as ticketController from '../controllers/ticketController';
+import * as ticketController from '../controllers/ticketController.js';
 
 export function setupTicketRoutes(app: Express) {
   const router = express.Router();

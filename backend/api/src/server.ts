@@ -1,9 +1,9 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import { connectDB } from './config/database';
-import { errorHandler } from './middleware/error';
-import { setupTicketRoutes } from './routes/tickets';
+import { connectDB } from './config/database.js';
+import { errorHandler } from './middleware/error.js';
+import { setupTicketRoutes } from './routes/tickets.js';
 
 const app = express();
 

@@ -1,11 +1,11 @@
 import { Request, Response } from 'express';
-import { asyncHandler } from '../middleware/error';
+import { asyncHandler } from '../middleware/error.js';
 import {
   CreateTicketSchema,
   UpdateTicketSchema,
   FilterTicketsSchema,
-} from '../validators/ticket';
-import * as ticketService from '../services/ticketService';
+ } from '../validators/ticket.js';
+import * as ticketService from '../services/ticketService.js';
 
 export const createTicket = asyncHandler(async (req: Request, res: Response) => {
   const validated = CreateTicketSchema.parse(req.body);

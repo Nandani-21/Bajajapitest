@@ -1,6 +1,6 @@
-import { Ticket } from '../models/Ticket';
-import { CreateTicketInput, UpdateTicketInput } from '../validators/ticket';
-import { isValidTransition, calculateSLAStatus } from '../utils/sla';
+import { Ticket } from '../models/Ticket.js';
+import { CreateTicketInput, UpdateTicketInput } from '../validators/ticket.js';
+import { isValidTransition, calculateSLAStatus } from '../utils/sla.js';
 
 export async function createTicket(data: CreateTicketInput) {
   const ticket = new Ticket(data);
