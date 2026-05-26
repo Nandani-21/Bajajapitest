@@ -12,3 +12,4 @@ build/
 .vscode/settings.json
 .idea/
 *.iml
+.vercel
